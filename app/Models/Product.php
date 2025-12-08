@@ -22,6 +22,20 @@ class Product extends Model
         'min_stock',
         'supplier_id',
         'unit',
+        // Brazilian tax fields
+        'ncm',
+        'cfop',
+        'cest',
+        'icms_rate',
+        'ipi_rate',
+        'pis_rate',
+        'cofins_rate',
+        'tax_origin',
+        'icms_cst',
+        'icms_csosn',
+        'ipi_cst',
+        'pis_cst',
+        'cofins_cst',
     ];
 
     protected $casts = [
@@ -29,6 +43,11 @@ class Product extends Model
         'selling_price' => 'decimal:2',
         'stock_quantity' => 'integer',
         'min_stock' => 'integer',
+        'icms_rate' => 'decimal:2',
+        'ipi_rate' => 'decimal:2',
+        'pis_rate' => 'decimal:2',
+        'cofins_rate' => 'decimal:2',
+        'tax_origin' => 'integer',
     ];
 
     public function supplier(): BelongsTo

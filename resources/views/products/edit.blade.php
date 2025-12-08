@@ -156,6 +156,145 @@
                         </div>
                     </div>
 
+                    <div class="card bg-light mb-4">
+                        <div class="card-body">
+                            <h6 class="mb-3"><i class="bi bi-receipt me-2"></i>Informações Fiscais Brasileiras</h6>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-4">
+                                    <label for="ncm" class="form-label fw-semibold">NCM</label>
+                                    <input type="text" class="form-control @error('ncm') is-invalid @enderror" 
+                                           id="ncm" name="ncm" value="{{ old('ncm', $product->ncm) }}"
+                                           placeholder="Ex: 12345678" maxlength="8">
+                                    @error('ncm')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="cfop" class="form-label fw-semibold">CFOP</label>
+                                    <input type="text" class="form-control @error('cfop') is-invalid @enderror" 
+                                           id="cfop" name="cfop" value="{{ old('cfop', $product->cfop) }}"
+                                           placeholder="Ex: 5102" maxlength="4">
+                                    @error('cfop')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="cest" class="form-label fw-semibold">CEST</label>
+                                    <input type="text" class="form-control @error('cest') is-invalid @enderror" 
+                                           id="cest" name="cest" value="{{ old('cest', $product->cest) }}"
+                                           placeholder="Ex: 1234567" maxlength="7">
+                                    @error('cest')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-3">
+                                    <label for="icms_rate" class="form-label fw-semibold">ICMS (%)</label>
+                                    <input type="number" step="0.01" class="form-control @error('icms_rate') is-invalid @enderror" 
+                                           id="icms_rate" name="icms_rate" value="{{ old('icms_rate', $product->icms_rate ?? 0) }}"
+                                           min="0" max="100">
+                                    @error('icms_rate')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="ipi_rate" class="form-label fw-semibold">IPI (%)</label>
+                                    <input type="number" step="0.01" class="form-control @error('ipi_rate') is-invalid @enderror" 
+                                           id="ipi_rate" name="ipi_rate" value="{{ old('ipi_rate', $product->ipi_rate ?? 0) }}"
+                                           min="0" max="100">
+                                    @error('ipi_rate')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="pis_rate" class="form-label fw-semibold">PIS (%)</label>
+                                    <input type="number" step="0.01" class="form-control @error('pis_rate') is-invalid @enderror" 
+                                           id="pis_rate" name="pis_rate" value="{{ old('pis_rate', $product->pis_rate ?? 0) }}"
+                                           min="0" max="100">
+                                    @error('pis_rate')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="cofins_rate" class="form-label fw-semibold">COFINS (%)</label>
+                                    <input type="number" step="0.01" class="form-control @error('cofins_rate') is-invalid @enderror" 
+                                           id="cofins_rate" name="cofins_rate" value="{{ old('cofins_rate', $product->cofins_rate ?? 0) }}"
+                                           min="0" max="100">
+                                    @error('cofins_rate')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-3">
+                                    <label for="tax_origin" class="form-label fw-semibold">Origem</label>
+                                    <select class="form-select @error('tax_origin') is-invalid @enderror" id="tax_origin" name="tax_origin">
+                                        <option value="0" {{ old('tax_origin', $product->tax_origin ?? 0) == 0 ? 'selected' : '' }}>0 - Nacional</option>
+                                        <option value="1" {{ old('tax_origin', $product->tax_origin ?? 0) == 1 ? 'selected' : '' }}>1 - Estrangeira (Importação direta)</option>
+                                        <option value="2" {{ old('tax_origin', $product->tax_origin ?? 0) == 2 ? 'selected' : '' }}>2 - Estrangeira (Adquirida no mercado interno)</option>
+                                        <option value="3" {{ old('tax_origin', $product->tax_origin ?? 0) == 3 ? 'selected' : '' }}>3 - Nacional (Mercadoria ou bem com Conteúdo de Importação)</option>
+                                        <option value="4" {{ old('tax_origin', $product->tax_origin ?? 0) == 4 ? 'selected' : '' }}>4 - Nacional (Produção em conformidade com o processo produtivo)</option>
+                                        <option value="5" {{ old('tax_origin', $product->tax_origin ?? 0) == 5 ? 'selected' : '' }}>5 - Nacional (Mercadoria ou bem com Conteúdo de Importação)</option>
+                                        <option value="6" {{ old('tax_origin', $product->tax_origin ?? 0) == 6 ? 'selected' : '' }}>6 - Estrangeira (Importação direta)</option>
+                                        <option value="7" {{ old('tax_origin', $product->tax_origin ?? 0) == 7 ? 'selected' : '' }}>7 - Estrangeira (Adquirida no mercado interno)</option>
+                                        <option value="8" {{ old('tax_origin', $product->tax_origin ?? 0) == 8 ? 'selected' : '' }}>8 - Nacional (Mercadoria ou bem com Conteúdo de Importação)</option>
+                                    </select>
+                                    @error('tax_origin')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="icms_cst" class="form-label fw-semibold">ICMS CST</label>
+                                    <input type="text" class="form-control @error('icms_cst') is-invalid @enderror" 
+                                           id="icms_cst" name="icms_cst" value="{{ old('icms_cst', $product->icms_cst) }}"
+                                           placeholder="Ex: 000" maxlength="3">
+                                    @error('icms_cst')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="icms_csosn" class="form-label fw-semibold">ICMS CSOSN</label>
+                                    <input type="text" class="form-control @error('icms_csosn') is-invalid @enderror" 
+                                           id="icms_csosn" name="icms_csosn" value="{{ old('icms_csosn', $product->icms_csosn) }}"
+                                           placeholder="Ex: 101" maxlength="3">
+                                    @error('icms_csosn')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="ipi_cst" class="form-label fw-semibold">IPI CST</label>
+                                    <input type="text" class="form-control @error('ipi_cst') is-invalid @enderror" 
+                                           id="ipi_cst" name="ipi_cst" value="{{ old('ipi_cst', $product->ipi_cst) }}"
+                                           placeholder="Ex: 00" maxlength="2">
+                                    @error('ipi_cst')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="pis_cst" class="form-label fw-semibold">PIS CST</label>
+                                    <input type="text" class="form-control @error('pis_cst') is-invalid @enderror" 
+                                           id="pis_cst" name="pis_cst" value="{{ old('pis_cst', $product->pis_cst) }}"
+                                           placeholder="Ex: 01" maxlength="2">
+                                    @error('pis_cst')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="cofins_cst" class="form-label fw-semibold">COFINS CST</label>
+                                    <input type="text" class="form-control @error('cofins_cst') is-invalid @enderror" 
+                                           id="cofins_cst" name="cofins_cst" value="{{ old('cofins_cst', $product->cofins_cst) }}"
+                                           placeholder="Ex: 01" maxlength="2">
+                                    @error('cofins_cst')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="d-flex gap-2 justify-content-end pt-3 border-top">
                         <a href="{{ route('products.index') }}" class="btn btn-outline-secondary">
                             <i class="bi bi-x-circle me-2"></i>Cancelar

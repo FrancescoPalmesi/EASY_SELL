@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ReportController;
@@ -30,6 +31,9 @@ Route::get('api/products/search-by-name', [ProductController::class, 'searchByNa
 
 // Suppliers Routes
 Route::resource('suppliers', SupplierController::class);
+
+// Companies Routes
+Route::resource('companies', CompanyController::class);
 
 // Clients Routes
 Route::resource('clients', ClientController::class);

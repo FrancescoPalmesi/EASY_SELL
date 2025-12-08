@@ -38,19 +38,27 @@
                     </div>
                 </div>
                 <div class="row">
+                    @if($sale->company)
+                    <div class="col-md-6">
+                        <strong class="text-muted d-block mb-1">Empresa</strong>
+                        <span class="fs-5">{{ $sale->company->name }}</span>
+                    </div>
+                    @endif
                     @if($sale->client)
                     <div class="col-md-6">
                         <strong class="text-muted d-block mb-1">Cliente</strong>
                         <span class="fs-5">{{ $sale->client->name }}</span>
                     </div>
                     @endif
-                    @if($sale->user)
+                </div>
+                @if($sale->user)
+                <div class="row mt-3">
                     <div class="col-md-6">
                         <strong class="text-muted d-block mb-1">Vendedor</strong>
                         <span>{{ $sale->user->name }}</span>
                     </div>
-                    @endif
                 </div>
+                @endif
             </div>
         </div>
 
@@ -67,7 +75,9 @@
                         <thead>
                             <tr>
                                 <th>Produto</th>
-                                <th class="text-center">Quantidade</th>
+                                <th class="text-center">Qtd</th>
+                                <th class="text-end">Base Unit.</th>
+                                <th class="text-end">Impostos</th>
                                 <th class="text-end">Preço Unit.</th>
                                 <th class="text-end">Subtotal</th>
                             </tr>
@@ -82,6 +92,16 @@
                                     <span class="badge bg-secondary">{{ $item->quantity }}</span>
                                 </td>
                                 <td class="text-end">
+                                    R$ {{ number_format($item->base_value ?? $item->unit_price, 2, ',', '.') }}
+                                </td>
+                                <td class="text-end">
+                                    <small class="text-muted d-block">ICMS: R$ {{ number_format($item->icms_amount ?? 0, 2, ',', '.') }}</small>
+                                    <small class="text-muted d-block">IPI: R$ {{ number_format($item->ipi_amount ?? 0, 2, ',', '.') }}</small>
+                                    <small class="text-muted d-block">PIS: R$ {{ number_format($item->pis_amount ?? 0, 2, ',', '.') }}</small>
+                                    <small class="text-muted d-block">COFINS: R$ {{ number_format($item->cofins_amount ?? 0, 2, ',', '.') }}</small>
+                                    <strong class="text-info">Total: R$ {{ number_format($item->total_taxes ?? 0, 2, ',', '.') }}</strong>
+                                </td>
+                                <td class="text-end">
                                     R$ {{ number_format($item->unit_price, 2, ',', '.') }}
                                 </td>
                                 <td class="text-end">
@@ -91,18 +111,30 @@
                             @endforeach
                         </tbody>
                         <tfoot class="table-light">
+                            @php
+                                $totalBase = $sale->items->sum(function($item) { return ($item->base_value ?? $item->unit_price) * $item->quantity; });
+                                $totalTaxes = $sale->items->sum('total_taxes') ?? 0;
+                            @endphp
                             <tr>
-                                <th colspan="3" class="text-end">Subtotal:</th>
+                                <th colspan="4" class="text-end">Subtotal (Base):</th>
+                                <th class="text-end">R$ {{ number_format($totalBase, 2, ',', '.') }}</th>
+                            </tr>
+                            <tr>
+                                <th colspan="4" class="text-end">Total de Impostos:</th>
+                                <th class="text-end text-info">R$ {{ number_format($totalTaxes, 2, ',', '.') }}</th>
+                            </tr>
+                            <tr>
+                                <th colspan="4" class="text-end">Subtotal (c/ Impostos):</th>
                                 <th class="text-end">R$ {{ number_format($sale->total_amount, 2, ',', '.') }}</th>
                             </tr>
                             @if($sale->discount > 0)
                             <tr>
-                                <th colspan="3" class="text-end">Desconto:</th>
+                                <th colspan="4" class="text-end">Desconto:</th>
                                 <th class="text-end text-danger">- R$ {{ number_format($sale->discount, 2, ',', '.') }}</th>
                             </tr>
                             @endif
                             <tr class="table-success">
-                                <th colspan="3" class="text-end">Total:</th>
+                                <th colspan="4" class="text-end">Total:</th>
                                 <th class="text-end fs-5">R$ {{ number_format($sale->final_amount, 2, ',', '.') }}</th>
                             </tr>
                         </tfoot>
@@ -125,8 +157,20 @@
                     <strong class="fs-5">#{{ $sale->sale_number }}</strong>
                 </div>
                 <hr>
+                @php
+                    $totalBase = $sale->items->sum(function($item) { return ($item->base_value ?? $item->unit_price) * $item->quantity; });
+                    $totalTaxes = $sale->items->sum('total_taxes') ?? 0;
+                @endphp
+                <div class="mb-2">
+                    <small class="text-muted d-block mb-1">Subtotal (Base)</small>
+                    <strong class="fs-6">R$ {{ number_format($totalBase, 2, ',', '.') }}</strong>
+                </div>
+                <div class="mb-2">
+                    <small class="text-muted d-block mb-1">Total de Impostos</small>
+                    <strong class="fs-6 text-info">R$ {{ number_format($totalTaxes, 2, ',', '.') }}</strong>
+                </div>
                 <div class="mb-3">
-                    <small class="text-muted d-block mb-1">Subtotal</small>
+                    <small class="text-muted d-block mb-1">Subtotal (c/ Impostos)</small>
                     <strong class="fs-5">R$ {{ number_format($sale->total_amount, 2, ',', '.') }}</strong>
                 </div>
                 @if($sale->discount > 0)

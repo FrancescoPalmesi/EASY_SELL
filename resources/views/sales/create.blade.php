@@ -114,6 +114,31 @@
         <div class="card mb-4">
             <div class="card-header" style="background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);">
                 <h5 class="mb-0 text-white">
+                    <i class="bi bi-building me-2"></i>Empresa
+                </h5>
+            </div>
+            <div class="card-body">
+                <label for="company_id" class="form-label fw-semibold">Selecione a Empresa</label>
+                <select class="form-select" id="company_id" name="company_id">
+                    <option value="">Sem empresa (venda avulsa)</option>
+                    @foreach($companies as $company)
+                        <option value="{{ $company->id }}">{{ $company->name }}</option>
+                    @endforeach
+                </select>
+                <small class="text-muted d-block mt-2">
+                    <i class="bi bi-info-circle me-1"></i>A empresa define as regras fiscais padrão para cálculo de impostos
+                </small>
+                <div class="mt-2">
+                    <a href="{{ route('companies.create') }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-plus-circle me-1"></i>Nova Empresa
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header" style="background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);">
+                <h5 class="mb-0 text-white">
                     <i class="bi bi-person me-2"></i>Cliente
                 </h5>
             </div>
@@ -143,11 +168,20 @@
                 <form id="sale-form" action="{{ route('sales.store') }}" method="POST">
                     @csrf
                     <input type="hidden" id="hidden-client-id" name="client_id" value="">
+                    <input type="hidden" id="hidden-company-id" name="company_id" value="">
                     <!-- Hidden container for sale items -->
                     <div id="items-inputs-container"></div>
                     <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-muted">Subtotal (Base):</span>
+                            <strong class="fs-6" id="subtotal-base">R$ 0,00</strong>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-muted">Impostos:</span>
+                            <strong class="fs-6 text-info" id="total-taxes">R$ 0,00</strong>
+                        </div>
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="text-muted">Subtotal:</span>
+                            <span class="text-muted">Subtotal (c/ Impostos):</span>
                             <strong class="fs-5" id="subtotal">R$ 0,00</strong>
                         </div>
                         
@@ -439,14 +473,25 @@ function renderItems() {
 }
 
 function updateTotals() {
+    let subtotalBase = 0;
+    let totalTaxes = 0;
     let subtotal = 0;
+    
     items.forEach(item => {
-        subtotal += item.quantity * item.unit_price;
+        const baseValue = item.unit_price || 0; // For now, unit_price is base value
+        const quantity = item.quantity || 0;
+        subtotalBase += baseValue * quantity;
+        
+        // Calculate taxes (this will be calculated on server, but we show estimate)
+        // For now, we'll show base value and let server calculate taxes
+        subtotal += baseValue * quantity;
     });
     
     const discount = parseFloat($('#discount').val()) || 0;
     const total = subtotal - discount;
     
+    $('#subtotal-base').text('R$ ' + subtotalBase.toFixed(2).replace('.', ','));
+    $('#total-taxes').text('R$ ' + totalTaxes.toFixed(2).replace('.', ','));
     $('#subtotal').text('R$ ' + subtotal.toFixed(2).replace('.', ','));
     $('#total').text('R$ ' + total.toFixed(2).replace('.', ','));
 }
@@ -455,6 +500,10 @@ $('#discount').on('input', updateTotals);
 
 $('#client_id').on('change', function() {
     $('#hidden-client-id').val($(this).val());
+});
+
+$('#company_id').on('change', function() {
+    $('#hidden-company-id').val($(this).val());
 });
 
 // Sync quantities from visible inputs to items array
@@ -478,8 +527,9 @@ $('#sale-form').submit(function(e) {
     // First, sync all quantities from visible inputs to items array
     syncQuantitiesToArray();
     
-    // Update client_id
+    // Update client_id and company_id
     $('#hidden-client-id').val($('#client_id').val());
+    $('#hidden-company-id').val($('#company_id').val());
     
     // Recreate all hidden inputs inside the form with current data
     const inputsContainer = $('#items-inputs-container');

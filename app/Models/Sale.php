@@ -19,7 +19,13 @@ class Sale extends Model
         'payment_method',
         'user_id',
         'client_id',
+        'company_id',
     ];
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
+    }
 
     protected $casts = [
         'total_amount' => 'decimal:2',

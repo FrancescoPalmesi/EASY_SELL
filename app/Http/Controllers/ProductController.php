@@ -55,6 +55,20 @@ class ProductController extends Controller
             'min_stock' => 'required|integer|min:0',
             'supplier_id' => 'nullable|exists:suppliers,id',
             'unit' => 'required|string|max:10',
+            // Brazilian tax fields
+            'ncm' => 'nullable|string|max:8',
+            'cfop' => 'nullable|string|max:4',
+            'cest' => 'nullable|string|max:7',
+            'icms_rate' => 'nullable|numeric|min:0|max:100',
+            'ipi_rate' => 'nullable|numeric|min:0|max:100',
+            'pis_rate' => 'nullable|numeric|min:0|max:100',
+            'cofins_rate' => 'nullable|numeric|min:0|max:100',
+            'tax_origin' => 'nullable|integer|min:0|max:8',
+            'icms_cst' => 'nullable|string|max:3',
+            'icms_csosn' => 'nullable|string|max:3',
+            'ipi_cst' => 'nullable|string|max:2',
+            'pis_cst' => 'nullable|string|max:2',
+            'cofins_cst' => 'nullable|string|max:2',
         ]);
 
         // Generate barcode if not provided
@@ -101,6 +115,20 @@ class ProductController extends Controller
             'min_stock' => 'required|integer|min:0',
             'supplier_id' => 'nullable|exists:suppliers,id',
             'unit' => 'required|string|max:10',
+            // Brazilian tax fields
+            'ncm' => 'nullable|string|max:8',
+            'cfop' => 'nullable|string|max:4',
+            'cest' => 'nullable|string|max:7',
+            'icms_rate' => 'nullable|numeric|min:0|max:100',
+            'ipi_rate' => 'nullable|numeric|min:0|max:100',
+            'pis_rate' => 'nullable|numeric|min:0|max:100',
+            'cofins_rate' => 'nullable|numeric|min:0|max:100',
+            'tax_origin' => 'nullable|integer|min:0|max:8',
+            'icms_cst' => 'nullable|string|max:3',
+            'icms_csosn' => 'nullable|string|max:3',
+            'ipi_cst' => 'nullable|string|max:2',
+            'pis_cst' => 'nullable|string|max:2',
+            'cofins_cst' => 'nullable|string|max:2',
         ]);
 
         $product->update($validated);

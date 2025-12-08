@@ -413,6 +413,10 @@
                 <i class="bi bi-truck"></i>
                 <span>Fornecedores</span>
             </a>
+            <a href="{{ route('companies.index') }}" class="nav-link {{ request()->routeIs('companies.*') ? 'active' : '' }}">
+                <i class="bi bi-building"></i>
+                <span>Empresas</span>
+            </a>
             <a href="{{ route('clients.index') }}" class="nav-link {{ request()->routeIs('clients.*') ? 'active' : '' }}">
                 <i class="bi bi-people"></i>
                 <span>Clientes</span>
