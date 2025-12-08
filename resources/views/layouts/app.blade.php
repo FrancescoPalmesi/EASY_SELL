@@ -141,6 +141,16 @@
             z-index: 100;
         }
 
+        .topbar .btn-outline-primary {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .topbar .btn-outline-primary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
         .content-wrapper {
             padding: 2rem;
         }
@@ -401,34 +411,50 @@
             <h4>Easy Sell</h4>
         </div>
         <nav class="sidebar-menu">
+            @auth
             <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <i class="bi bi-speedometer2"></i>
                 <span>Dashboard</span>
             </a>
+            @if(auth()->user()->canAccess('products'))
             <a href="{{ route('products.index') }}" class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
                 <i class="bi bi-box"></i>
                 <span>Produtos</span>
             </a>
+            @endif
+            @if(auth()->user()->canAccess('suppliers'))
             <a href="{{ route('suppliers.index') }}" class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
                 <i class="bi bi-truck"></i>
                 <span>Fornecedores</span>
             </a>
+            @endif
+            @if(auth()->user()->canAccess('companies'))
             <a href="{{ route('companies.index') }}" class="nav-link {{ request()->routeIs('companies.*') ? 'active' : '' }}">
                 <i class="bi bi-building"></i>
                 <span>Empresas</span>
             </a>
+            @endif
+            @if(auth()->user()->canAccess('clients'))
             <a href="{{ route('clients.index') }}" class="nav-link {{ request()->routeIs('clients.*') ? 'active' : '' }}">
                 <i class="bi bi-people"></i>
                 <span>Clientes</span>
             </a>
+            @endif
+            @if(auth()->user()->canAccess('stock'))
             <a href="{{ route('stock-movements.index') }}" class="nav-link {{ request()->routeIs('stock-movements.*') ? 'active' : '' }}">
                 <i class="bi bi-arrow-left-right"></i>
                 <span>Movimentações</span>
             </a>
+            @endif
+            @endauth
+            @auth
+            @if(auth()->user()->canAccess('sales'))
             <a href="{{ route('sales.index') }}" class="nav-link {{ request()->routeIs('sales.*') ? 'active' : '' }}">
                 <i class="bi bi-cart-check"></i>
                 <span>Vendas</span>
             </a>
+            @endif
+            @if(auth()->user()->canAccess('reports'))
             <div class="dropdown">
                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                     <i class="bi bi-file-earmark-pdf"></i>
@@ -441,6 +467,14 @@
                     <li><a class="dropdown-item" href="{{ route('reports.products') }}">Produtos</a></li>
                 </ul>
             </div>
+            @endif
+            @if(auth()->user()->canAccess('users'))
+            <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                <i class="bi bi-people"></i>
+                <span>Usuários</span>
+            </a>
+            @endif
+            @endauth
         </nav>
     </aside>
 
@@ -451,7 +485,36 @@
                 <div>
                     <h5 class="mb-0">@yield('page-title', 'Dashboard')</h5>
                 </div>
-                <div>
+                <div class="d-flex align-items-center gap-3">
+                    @auth
+                    <div class="dropdown">
+                        <button class="btn btn-outline-primary btn-sm dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle me-2"></i>{{ auth()->user()->name }}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                            <li><h6 class="dropdown-header">{{ auth()->user()->name }}</h6></li>
+                            <li><small class="dropdown-header text-muted">{{ auth()->user()->email }}</small></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ route('profile.show') }}">
+                                <i class="bi bi-person-circle me-2"></i>Meu Perfil
+                            </a></li>
+                            @if(auth()->user()->canAccess('users'))
+                            <li><a class="dropdown-item" href="{{ route('users.index') }}">
+                                <i class="bi bi-people me-2"></i>Gerenciar Usuários
+                            </a></li>
+                            @endif
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form action="{{ route('logout') }}" method="POST" class="d-inline w-100">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item text-danger w-100 text-start">
+                                        <i class="bi bi-box-arrow-right me-2"></i>Sair
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                    @endauth
                     <span class="text-muted">
                         <i class="bi bi-calendar3"></i> {{ now()->format('d/m/Y') }}
                     </span>
@@ -513,6 +576,14 @@
                     sidebar.classList.remove('show');
                 }
             }
+        });
+
+        // Initialize Bootstrap tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
         });
     </script>
     

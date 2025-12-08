@@ -161,7 +161,13 @@
                             <h6 class="mb-3"><i class="bi bi-receipt me-2"></i>Informações Fiscais Brasileiras</h6>
                             <div class="row g-3 mb-3">
                                 <div class="col-md-4">
-                                    <label for="ncm" class="form-label fw-semibold">NCM</label>
+                                    <label for="ncm" class="form-label fw-semibold">
+                                        NCM 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="NCM - Nomenclatura Comum do Mercosul: Código de 8 dígitos que identifica a natureza e características do produto para fins fiscais e estatísticos."></i>
+                                    </label>
                                     <input type="text" class="form-control @error('ncm') is-invalid @enderror" 
                                            id="ncm" name="ncm" value="{{ old('ncm', $product->ncm) }}"
                                            placeholder="Ex: 12345678" maxlength="8">
@@ -170,7 +176,13 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label for="cfop" class="form-label fw-semibold">CFOP</label>
+                                    <label for="cfop" class="form-label fw-semibold">
+                                        CFOP 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="CFOP - Código Fiscal de Operações e Prestações: Código de 4 dígitos que identifica a natureza da circulação da mercadoria (entrada/saída, dentro/fora do estado, etc.)."></i>
+                                    </label>
                                     <input type="text" class="form-control @error('cfop') is-invalid @enderror" 
                                            id="cfop" name="cfop" value="{{ old('cfop', $product->cfop) }}"
                                            placeholder="Ex: 5102" maxlength="4">
@@ -179,7 +191,13 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label for="cest" class="form-label fw-semibold">CEST</label>
+                                    <label for="cest" class="form-label fw-semibold">
+                                        CEST 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="CEST - Código Especificador da Substituição Tributária: Código de 7 dígitos usado para produtos sujeitos à substituição tributária do ICMS."></i>
+                                    </label>
                                     <input type="text" class="form-control @error('cest') is-invalid @enderror" 
                                            id="cest" name="cest" value="{{ old('cest', $product->cest) }}"
                                            placeholder="Ex: 1234567" maxlength="7">
@@ -190,7 +208,13 @@
                             </div>
                             <div class="row g-3 mb-3">
                                 <div class="col-md-3">
-                                    <label for="icms_rate" class="form-label fw-semibold">ICMS (%)</label>
+                                    <label for="icms_rate" class="form-label fw-semibold">
+                                        ICMS (%) 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="ICMS - Imposto sobre Circulação de Mercadorias e Serviços: Imposto estadual calculado sobre o valor da mercadoria. Taxa varia por estado e tipo de produto (geralmente entre 7% e 18%)."></i>
+                                    </label>
                                     <input type="number" step="0.01" class="form-control @error('icms_rate') is-invalid @enderror" 
                                            id="icms_rate" name="icms_rate" value="{{ old('icms_rate', $product->icms_rate ?? 0) }}"
                                            min="0" max="100">
@@ -199,7 +223,13 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label for="ipi_rate" class="form-label fw-semibold">IPI (%)</label>
+                                    <label for="ipi_rate" class="form-label fw-semibold">
+                                        IPI (%) 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="IPI - Imposto sobre Produtos Industrializados: Imposto federal aplicado sobre produtos industrializados. Taxa varia conforme o produto (geralmente entre 0% e 15%)."></i>
+                                    </label>
                                     <input type="number" step="0.01" class="form-control @error('ipi_rate') is-invalid @enderror" 
                                            id="ipi_rate" name="ipi_rate" value="{{ old('ipi_rate', $product->ipi_rate ?? 0) }}"
                                            min="0" max="100">
@@ -208,7 +238,13 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label for="pis_rate" class="form-label fw-semibold">PIS (%)</label>
+                                    <label for="pis_rate" class="form-label fw-semibold">
+                                        PIS (%) 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="PIS - Programa de Integração Social: Contribuição social federal calculada sobre o faturamento. Taxa geralmente de 0,65% ou 1,65% dependendo do regime tributário."></i>
+                                    </label>
                                     <input type="number" step="0.01" class="form-control @error('pis_rate') is-invalid @enderror" 
                                            id="pis_rate" name="pis_rate" value="{{ old('pis_rate', $product->pis_rate ?? 0) }}"
                                            min="0" max="100">
@@ -217,7 +253,13 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label for="cofins_rate" class="form-label fw-semibold">COFINS (%)</label>
+                                    <label for="cofins_rate" class="form-label fw-semibold">
+                                        COFINS (%) 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="COFINS - Contribuição para o Financiamento da Seguridade Social: Contribuição social federal sobre o faturamento. Taxa geralmente de 3% ou 7,6% dependendo do regime tributário."></i>
+                                    </label>
                                     <input type="number" step="0.01" class="form-control @error('cofins_rate') is-invalid @enderror" 
                                            id="cofins_rate" name="cofins_rate" value="{{ old('cofins_rate', $product->cofins_rate ?? 0) }}"
                                            min="0" max="100">
@@ -228,7 +270,13 @@
                             </div>
                             <div class="row g-3 mb-3">
                                 <div class="col-md-3">
-                                    <label for="tax_origin" class="form-label fw-semibold">Origem</label>
+                                    <label for="tax_origin" class="form-label fw-semibold">
+                                        Origem 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="Origem da Mercadoria: Identifica se o produto é nacional ou estrangeiro. 0 = Nacional, 1-8 = Estrangeira ou Nacional com conteúdo de importação. Essencial para cálculo correto do ICMS."></i>
+                                    </label>
                                     <select class="form-select @error('tax_origin') is-invalid @enderror" id="tax_origin" name="tax_origin">
                                         <option value="0" {{ old('tax_origin', $product->tax_origin ?? 0) == 0 ? 'selected' : '' }}>0 - Nacional</option>
                                         <option value="1" {{ old('tax_origin', $product->tax_origin ?? 0) == 1 ? 'selected' : '' }}>1 - Estrangeira (Importação direta)</option>

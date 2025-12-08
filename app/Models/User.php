@@ -21,6 +21,16 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'can_access_products',
+        'can_access_suppliers',
+        'can_access_companies',
+        'can_access_clients',
+        'can_access_stock',
+        'can_access_sales',
+        'can_access_reports',
+        'can_manage_users',
+        'is_active',
     ];
 
     /**
@@ -41,6 +51,15 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'can_access_products' => 'boolean',
+        'can_access_suppliers' => 'boolean',
+        'can_access_companies' => 'boolean',
+        'can_access_clients' => 'boolean',
+        'can_access_stock' => 'boolean',
+        'can_access_sales' => 'boolean',
+        'can_access_reports' => 'boolean',
+        'can_manage_users' => 'boolean',
+        'is_active' => 'boolean',
     ];
 
     public function stockMovements()
@@ -51,5 +70,37 @@ class User extends Authenticatable
     public function sales()
     {
         return $this->hasMany(\App\Models\Sale::class);
+    }
+
+    /**
+     * Check if user is admin
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    /**
+     * Check if user has permission to access a resource
+     */
+    public function canAccess(string $resource): bool
+    {
+        if ($this->isAdmin()) {
+            return true; // Admin has access to everything
+        }
+
+        $permissionMap = [
+            'products' => 'can_access_products',
+            'suppliers' => 'can_access_suppliers',
+            'companies' => 'can_access_companies',
+            'clients' => 'can_access_clients',
+            'stock' => 'can_access_stock',
+            'sales' => 'can_access_sales',
+            'reports' => 'can_access_reports',
+            'users' => 'can_manage_users',
+        ];
+
+        $permission = $permissionMap[$resource] ?? null;
+        return $permission ? $this->$permission : false;
     }
 }

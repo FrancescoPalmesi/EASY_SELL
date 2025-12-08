@@ -124,7 +124,13 @@
                             <p class="text-muted small mb-3">Estas taxas serão usadas quando o produto não tiver taxas específicas configuradas.</p>
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label for="default_icms_rate" class="form-label fw-semibold">ICMS (%)</label>
+                                    <label for="default_icms_rate" class="form-label fw-semibold">
+                                        ICMS (%) 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="ICMS - Imposto sobre Circulação de Mercadorias e Serviços: Taxa padrão de ICMS que será aplicada quando o produto não tiver taxa específica. Varia por estado (geralmente entre 7% e 18%)."></i>
+                                    </label>
                                     <input type="number" step="0.01" class="form-control @error('default_icms_rate') is-invalid @enderror" 
                                            id="default_icms_rate" name="default_icms_rate" value="{{ old('default_icms_rate', 0) }}"
                                            min="0" max="100">
@@ -133,7 +139,13 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="default_ipi_rate" class="form-label fw-semibold">IPI (%)</label>
+                                    <label for="default_ipi_rate" class="form-label fw-semibold">
+                                        IPI (%) 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="IPI - Imposto sobre Produtos Industrializados: Taxa padrão de IPI que será aplicada quando o produto não tiver taxa específica. Varia conforme o produto (geralmente entre 0% e 15%)."></i>
+                                    </label>
                                     <input type="number" step="0.01" class="form-control @error('default_ipi_rate') is-invalid @enderror" 
                                            id="default_ipi_rate" name="default_ipi_rate" value="{{ old('default_ipi_rate', 0) }}"
                                            min="0" max="100">
@@ -142,7 +154,13 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="default_pis_rate" class="form-label fw-semibold">PIS (%)</label>
+                                    <label for="default_pis_rate" class="form-label fw-semibold">
+                                        PIS (%) 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="PIS - Programa de Integração Social: Taxa padrão de PIS que será aplicada quando o produto não tiver taxa específica. Geralmente 0,65% ou 1,65% dependendo do regime tributário."></i>
+                                    </label>
                                     <input type="number" step="0.01" class="form-control @error('default_pis_rate') is-invalid @enderror" 
                                            id="default_pis_rate" name="default_pis_rate" value="{{ old('default_pis_rate', 0) }}"
                                            min="0" max="100">
@@ -151,7 +169,13 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="default_cofins_rate" class="form-label fw-semibold">COFINS (%)</label>
+                                    <label for="default_cofins_rate" class="form-label fw-semibold">
+                                        COFINS (%) 
+                                        <i class="bi bi-question-circle text-info" 
+                                           data-bs-toggle="tooltip" 
+                                           data-bs-placement="top" 
+                                           title="COFINS - Contribuição para o Financiamento da Seguridade Social: Taxa padrão de COFINS que será aplicada quando o produto não tiver taxa específica. Geralmente 3% ou 7,6% dependendo do regime tributário."></i>
+                                    </label>
                                     <input type="number" step="0.01" class="form-control @error('default_cofins_rate') is-invalid @enderror" 
                                            id="default_cofins_rate" name="default_cofins_rate" value="{{ old('default_cofins_rate', 0) }}"
                                            min="0" max="100">
