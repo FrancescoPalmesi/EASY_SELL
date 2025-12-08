@@ -454,6 +454,12 @@
                 <span>Vendas</span>
             </a>
             @endif
+            @if(auth()->user()->canAccess('users'))
+            <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                <i class="bi bi-people"></i>
+                <span>Usuários</span>
+            </a>
+            @endif
             @if(auth()->user()->canAccess('reports'))
             <div class="dropdown">
                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
@@ -461,18 +467,45 @@
                     <span>Relatórios</span>
                 </a>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="{{ route('reports.sales') }}">Vendas</a></li>
-                    <li><a class="dropdown-item" href="{{ route('reports.stock') }}">Estoque</a></li>
-                    <li><a class="dropdown-item" href="{{ route('reports.movements') }}">Movimentações</a></li>
-                    <li><a class="dropdown-item" href="{{ route('reports.products') }}">Produtos</a></li>
+                    <li><a class="dropdown-item" href="{{ route('reports.index') }}">
+                        <i class="bi bi-grid me-2"></i>Central de Relatórios
+                    </a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><h6 class="dropdown-header">Relatórios Básicos</h6></li>
+                    <li><a class="dropdown-item" href="{{ route('reports.sales') }}">
+                        <i class="bi bi-cart-check me-2"></i>Vendas
+                    </a></li>
+                    <li><a class="dropdown-item" href="{{ route('reports.stock') }}">
+                        <i class="bi bi-box-seam me-2"></i>Estoque
+                    </a></li>
+                    <li><a class="dropdown-item" href="{{ route('reports.movements') }}">
+                        <i class="bi bi-arrow-left-right me-2"></i>Movimentações
+                    </a></li>
+                    <li><a class="dropdown-item" href="{{ route('reports.products') }}">
+                        <i class="bi bi-box me-2"></i>Produtos
+                    </a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><h6 class="dropdown-header">Análises Avançadas</h6></li>
+                    <li><a class="dropdown-item" href="{{ route('reports.sales-performance') }}">
+                        <i class="bi bi-graph-up me-2"></i>Performance de Vendas
+                    </a></li>
+                    <li><a class="dropdown-item" href="{{ route('reports.product-performance') }}">
+                        <i class="bi bi-bar-chart me-2"></i>Performance de Produtos
+                    </a></li>
+                    <li><a class="dropdown-item" href="{{ route('reports.customer-analysis') }}">
+                        <i class="bi bi-people-fill me-2"></i>Análise de Clientes
+                    </a></li>
+                    <li><a class="dropdown-item" href="{{ route('reports.financial') }}">
+                        <i class="bi bi-cash-coin me-2"></i>Análise Financeira
+                    </a></li>
+                    <li><a class="dropdown-item" href="{{ route('reports.tax-analysis') }}">
+                        <i class="bi bi-receipt me-2"></i>Análise Fiscal
+                    </a></li>
+                    <li><a class="dropdown-item" href="{{ route('reports.comparative') }}">
+                        <i class="bi bi-arrow-left-right me-2"></i>Comparativo Períodos
+                    </a></li>
                 </ul>
             </div>
-            @endif
-            @if(auth()->user()->canAccess('users'))
-            <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
-                <i class="bi bi-people"></i>
-                <span>Usuários</span>
-            </a>
             @endif
             @endauth
         </nav>

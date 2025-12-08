@@ -74,10 +74,21 @@ Route::middleware(['auth'])->group(function () {
     // Reports Routes
     Route::middleware(['permission:reports'])->group(function () {
         Route::prefix('reports')->name('reports.')->group(function () {
+            Route::get('/', [ReportController::class, 'index'])->name('index');
+            
+            // Basic Reports
             Route::get('sales', [ReportController::class, 'sales'])->name('sales');
             Route::get('stock', [ReportController::class, 'stock'])->name('stock');
             Route::get('movements', [ReportController::class, 'movements'])->name('movements');
             Route::get('products', [ReportController::class, 'products'])->name('products');
+            
+            // Advanced Analysis Reports
+            Route::get('sales-performance', [ReportController::class, 'salesPerformance'])->name('sales-performance');
+            Route::get('product-performance', [ReportController::class, 'productPerformance'])->name('product-performance');
+            Route::get('customer-analysis', [ReportController::class, 'customerAnalysis'])->name('customer-analysis');
+            Route::get('financial', [ReportController::class, 'financial'])->name('financial');
+            Route::get('tax-analysis', [ReportController::class, 'taxAnalysis'])->name('tax-analysis');
+            Route::get('comparative', [ReportController::class, 'comparative'])->name('comparative');
         });
     });
 
@@ -85,33 +96,4 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['permission:users'])->group(function () {
         Route::resource('users', UserController::class);
     });
-});
-
-// Products Routes
-Route::resource('products', ProductController::class);
-Route::get('products/{product}/barcode', [ProductController::class, 'barcode'])->name('products.barcode');
-Route::get('api/products/search-by-barcode', [ProductController::class, 'searchByBarcode'])->name('products.search-barcode');
-Route::get('api/products/search-by-name', [ProductController::class, 'searchByName'])->name('products.search-name');
-
-// Suppliers Routes
-Route::resource('suppliers', SupplierController::class);
-
-// Companies Routes
-Route::resource('companies', CompanyController::class);
-
-// Clients Routes
-Route::resource('clients', ClientController::class);
-
-// Stock Movements Routes
-Route::resource('stock-movements', StockMovementController::class)->except(['edit', 'update', 'destroy']);
-
-// Sales Routes
-Route::resource('sales', SaleController::class)->except(['edit', 'update', 'destroy']);
-
-// Reports Routes
-Route::prefix('reports')->name('reports.')->group(function () {
-    Route::get('sales', [ReportController::class, 'sales'])->name('sales');
-    Route::get('stock', [ReportController::class, 'stock'])->name('stock');
-    Route::get('movements', [ReportController::class, 'movements'])->name('movements');
-    Route::get('products', [ReportController::class, 'products'])->name('products');
 });
